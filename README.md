@@ -2,12 +2,13 @@
 
 An MCP server that lets Claude check Dutch product listings for bol.com and Amazon.nl.
 
-Machine-translated listings are everywhere on bol.com: Italian or English words left in the title, sizes in inches, 【brackets】, the brand twice, "Beste kwaliteit!!". This server gives Claude three tools to catch that:
+Since 2026 bol.com takes items offline when GPSR product-safety data is missing. And machine-translated listings are everywhere on bol.com: Italian or English words left in the title, sizes in inches, 【brackets】, the brand twice, "Beste kwaliteit!!". This server gives Claude three tools to catch that:
 
 | Tool | What it does |
 |------|--------------|
 | `check_listing` | Scores one title (and optional description) from 0 to 100 and lists every issue |
 | `check_titles` | Checks a whole list of titles, worst first |
+| `check_gpsr` | Checks a product's GPSR data the way bol.com asks for it: full manufacturer address, e-mail or contact link (a general website is not enough), an EU responsible operator when the maker is outside the EU, warnings in Dutch |
 | `list_rules` | Shows every rule and its severity |
 
 All tools are read-only and work offline. No API keys.

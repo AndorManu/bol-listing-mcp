@@ -7,6 +7,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 import checks
+import gpsr
 
 server = MCPServer(
     name="bol-listing-checker",
@@ -42,6 +43,31 @@ def check_titles(titles: list[str], brand: str = "") -> list[dict]:
     """
     results = [{"title": t, **checks.check_listing(t, "", brand)} for t in titles]
     return sorted(results, key=lambda r: r["score"])
+
+
+@server.tool(annotations=READ_ONLY)
+def check_gpsr(
+    manufacturer_name: str,
+    manufacturer_address: str,
+    manufacturer_contact: str,
+    rep_name: str = "",
+    rep_address: str = "",
+    rep_contact: str = "",
+    warnings_nl: str = "",
+) -> dict:
+    """Check one product's GPSR data against what bol.com asks before items go offline.
+
+    Args:
+        manufacturer_name: Manufacturer or trademark holder.
+        manufacturer_address: Postal address, lines or comma separated, with country.
+        manufacturer_contact: E-mail or a direct link to a contact page.
+        rep_name: EU responsible economic operator name (needed if the manufacturer is outside the EU).
+        rep_address: EU responsible operator postal address.
+        rep_contact: EU responsible operator e-mail or contact link.
+        warnings_nl: The safety warnings text as it will appear on bol.
+    """
+    return gpsr.check_gpsr(manufacturer_name, manufacturer_address, manufacturer_contact,
+                           rep_name, rep_address, rep_contact, warnings_nl)
 
 
 @server.tool(annotations=READ_ONLY)
